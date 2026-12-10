@@ -13,10 +13,26 @@
 
 ## Table of Contents
 
-- [Finding Current IP Address](#finding-your-current-ip-address)
+- [Finding Your Current IP Address](#finding-your-current-ip-address)
 - [Using A Single Proxy](#using-a-single-proxy)
 - [Rotating Multiple Proxies](#rotating-multiple-proxies)
 - [Rotating Multiple Proxies Using Async](#rotating-multiple-proxies-using-async)
+- [What is proxy rotation?](#what-is-proxy-rotation)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is proxy rotation?
+
+Rotating proxies means sending each request through a different IP address instead of all of them
+through one. A single address making hundreds of identical requests is the easiest pattern in the
+world to spot; spreading the same work across a pool makes each address look ordinary.
+
+This tutorial builds that up in steps — check your own IP, route one request through one proxy,
+rotate a list of them, then do the same asynchronously so the rotation does not cost you the speed
+you were scraping for.
 
 ## Prerequisites
 
@@ -283,9 +299,68 @@ This complete code is available in [rotating_multiple_proxies.py](src/rotating_m
 
 This code now runs exceptionally fast!
 
-# We are open to contribution!
+## We are open to contribution!
 
 Be sure to play around with it and create a pull request with any improvements you may find.
-Also, check this [Best rotating proxy service](https://medium.com/@oxylabs.io/10-best-rotating-proxy-services-for-2025-853d840af1a4) list.
+Also, see Oxylabs [Rotating Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=Rotating-Proxies-With-Python&groupid=877).
 
 Happy coding!
+
+## Practical use cases
+
+| Use case | Why rotation matters |
+| --- | --- |
+| Large crawls | Spreads thousands of requests across many addresses |
+| Price and SERP monitoring | Keeps a scheduled job from stalling on one blocked IP |
+| Geo-specific checks | A different exit country per request |
+| Ad verification | Each check arrives from a plausible, distinct visitor |
+| Availability testing | The same endpoint seen from many networks |
+| Async pipelines | Concurrency without concentrating load on one address |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/pricing/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=Rotating-Proxies-With-Python&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### How often should proxies rotate?
+
+Per request for stateless collection; per session when the target expects continuity, such as a
+cart or a login. Rotating mid-session is what breaks those.
+
+### Rotating or sticky sessions?
+
+Rotating for breadth, sticky for depth. Oxylabs Residential Proxies rotate by default and can hold
+an IP for up to 24 hours when you need the session to persist.
+
+### Does async rotation help?
+
+Yes — the last section rewrites the loop with `aiohttp`, which is where the throughput actually
+comes from. Rotation alone does not make a sequential script fast.
+
+### What if a proxy in the list fails?
+
+Catch the error and move to the next address rather than retrying the same one. A dead entry in a
+static list will otherwise stall the run.
+
+### Do I need my own proxy list?
+
+Not with a rotating endpoint — you send every request to one host and the rotation happens on the
+provider's side, which is far less to maintain than a list of addresses.
+
+## Learn more
+
+- [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=Rotating-Proxies-With-Python&groupid=877)
+- [Pricing](https://oxylabs.io/pricing/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=Rotating-Proxies-With-Python&groupid=877)
+- [Integrations and code examples](https://oxylabs.io/resources/integrations?utm_source=github&utm_medium=referral&utm_content=Rotating-Proxies-With-Python&groupid=877)
+- [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=Rotating-Proxies-With-Python&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=Rotating-Proxies-With-Python&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
